@@ -162,7 +162,10 @@ export default function AdminManageRoomSchedule({ navigation }) {
                         Time: {fTime(item.schedule_start_time)} - {fTime(item.schedule_end_time)}
                     </Text>
                     </View>
-                    
+                    <TouchableOpacity style={{backgroundColor:'#9CA3Af',paddingVertical:5,
+                      paddingHorizontal: 10,borderRadius:8}}>
+                      <Text style={{color:'white'}}>Edit</Text>
+                    </TouchableOpacity>
                 </TouchableOpacity>
                 )}
                 ListEmptyComponent={

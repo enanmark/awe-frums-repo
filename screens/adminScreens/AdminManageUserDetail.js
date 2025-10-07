@@ -157,7 +157,7 @@ export default function AdminManageUserDetail({ route, navigation }) {
           fetchInstructors();
           fetchActivity();
         } else {
-          Alert.alert("Error", "Failed to assign instructor.");
+          Alert.alert("Error", "This instructor is already assigned to another faculty.");
         }
       } catch (err) {
         console.error("Error assigning instructor:", err);

@@ -1,1 +1,1 @@
-export const API = "http://cit.com"; 
+export const API = "http://srv1046739.hstgr.cloud:3000";

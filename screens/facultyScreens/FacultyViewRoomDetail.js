@@ -163,7 +163,12 @@ const fetchActiveSemester = async () => {
     try {
       const res = await fetch(
         `${API}/schedules/${selectedEvent.oid}/occurrence`,
-        { method: "DELETE" }
+        { method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+          user_id: userId,
+        }),
+         }
       );
       const data = await res.json();
       if (res.ok) {
@@ -183,7 +188,12 @@ const fetchActiveSemester = async () => {
     try {
       const res = await fetch(
         `${API}/room-reservations/${selectedEvent.oid}/cancel`,
-        { method: "PUT" }
+        { method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+          user_id: userId,
+        }),
+         }
       );
       const data = await res.json();
       if (res.ok) {

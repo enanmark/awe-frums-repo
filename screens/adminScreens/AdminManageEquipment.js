@@ -18,7 +18,7 @@ import { API } from '../../others/config/Api';
 export default function AdminManageEquipment({ navigation }) {
   const [loading, setLoading] = useState(true);
   const [equipment, setEquipment] = useState([]);
-  const [categories, setCategories] = useState([]); // 🔹 categories
+  const [categories, setCategories] = useState([]);
   const [selectedEquipment, setSelectedEquipment] = useState([]);
 
   // Modal states
@@ -27,7 +27,7 @@ export default function AdminManageEquipment({ navigation }) {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState("available");
-  const [categoryId, setCategoryId] = useState(null); // 🔹 categoryId
+  const [categoryId, setCategoryId] = useState(null);
 
   // Fetch equipment
   const fetchEquipment = useCallback(async () => {
@@ -44,7 +44,7 @@ export default function AdminManageEquipment({ navigation }) {
     }
   }, [fetch]);
 
-  // 🔹 Fetch categories
+  // Fetch categories
   const fetchCategories = useCallback(async () => {
     try {
       const res = await fetch(`${API}/categories`);
@@ -60,7 +60,7 @@ export default function AdminManageEquipment({ navigation }) {
   useFocusEffect(
     useCallback(() => {
       fetchEquipment();
-      fetchCategories(); // 🔹 load categories too
+      fetchCategories();
     }, [fetchEquipment, fetchCategories])
   );
 

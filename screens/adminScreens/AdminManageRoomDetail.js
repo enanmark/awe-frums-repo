@@ -1,16 +1,28 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, Modal } from "react-native";
 import { addDays, format, startOfWeek, endOfWeek, isBefore, isAfter, isSameDay } from "date-fns";
 import { useRoute } from "@react-navigation/native";
 import { API } from '../../others/config/Api';
 import CalendarTimetable from "../../others/components/CalendarTimetable";
 import { getSubjectColor } from "../../others/components/colorMap";
+import { AuthContext } from '../../others/context/AuthContext';
+import { jwtDecode } from "jwt-decode";
 
 const hhmm = (t) => (t ? t.slice(0, 5) : "00:00");
 
 export default function AdminManageRoomDetail({ navigation }) {
   const route = useRoute();
   const { roomId, roomName, activeSemester } = route.params || {};
+  const { accessToken } = useContext(AuthContext);
+  let userId = null;
+      if(accessToken){
+        try {
+              const decoded = jwtDecode(accessToken);
+              userId = decoded.user_id;
+            } catch (err) {
+              console.error("JWT decode error:", err);
+            }
+      }
 
   // today + current week
   const today = new Date();
@@ -75,7 +87,12 @@ export default function AdminManageRoomDetail({ navigation }) {
     try {
       const res = await fetch(
         `${API}/schedules/${selectedEvent.oid}/occurrence`,
-        { method: "DELETE" }
+        { method: "DELETE", 
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+          user_id: userId,
+        }),
+        }
       );
       const data = await res.json();
       if (res.ok) {
@@ -95,7 +112,11 @@ export default function AdminManageRoomDetail({ navigation }) {
     try {
       const res = await fetch(
         `${API}/room-reservations/${selectedEvent.oid}/cancel`,
-        { method: "PUT" }
+        { method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+          user_id: userId,
+        }), }
       );
       const data = await res.json();
       if (res.ok) {
@@ -110,7 +131,7 @@ export default function AdminManageRoomDetail({ navigation }) {
             Alert.alert("Error", `Could not ${action} reservation`);
     }
   };
-
+ 
   // Navigation
   const goNextWeek = () => {
     const nextWeek = addDays(weekStart, 7);

@@ -65,3 +65,6 @@ export default function App() {
     </AuthProvider>
   );
 }
+//See logs: https://expo.dev/accounts/shernan/projects/frontend/builds/e3897e6c-7c25-4455-9393-0ef1bc3d6c78
+//🤖 Android app:
+//https://expo.dev/artifacts/eas/u6D9vKsF6X49QiuEQ4aA3C.aab

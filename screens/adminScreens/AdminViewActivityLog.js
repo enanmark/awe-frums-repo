@@ -16,20 +16,10 @@ export default function AdminViewActivityLog() {
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Filters
-  const [searchUser, setSearchUser] = useState("");
-  const [searchAction, setSearchAction] = useState("");
-  const [role, setRole] = useState("");
-
   const fetchLogs = async () => {
     setLoading(true);
     try {
-      const query = new URLSearchParams();
-      if (searchUser) query.append("user", searchUser);
-      if (searchAction) query.append("actionType", searchAction);
-      if (role) query.append("role", role);
-
-      const res = await fetch(`${API}/activities?${query.toString()}`);
+      const res = await fetch(`${API}/activities`);
       const data = await res.json();
       if (res.ok) {
         setLogs(data);
@@ -65,31 +55,6 @@ export default function AdminViewActivityLog() {
 
   return (
     <View style={styles.container}>
-      {/* 🔎 Filters */}
-      <View style={styles.filterBox}>
-        <TextInput
-          placeholder="Search by User"
-          value={searchUser}
-          onChangeText={setSearchUser}
-          style={styles.input}
-        />
-        <TextInput
-          placeholder="Search by Action Type"
-          value={searchAction}
-          onChangeText={setSearchAction}
-          style={styles.input}
-        />
-        <TextInput
-          placeholder="Filter by Role (Admin/Instructor/Student)"
-          value={role}
-          onChangeText={setRole}
-          style={styles.input}
-        />
-        <TouchableOpacity style={styles.filterBtn} onPress={fetchLogs}>
-          <Text style={styles.filterBtnText}>Apply Filters</Text>
-        </TouchableOpacity>
-      </View>
-
       {loading ? (
         <ActivityIndicator size={40} color="#6D28D9" />
       ) : (
@@ -110,27 +75,6 @@ export default function AdminViewActivityLog() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 12, backgroundColor: "#f9f9f9" },
-  filterBox: {
-    backgroundColor: "#fff",
-    padding: 10,
-    borderRadius: 8,
-    marginBottom: 10,
-    borderWidth: 1,
-    borderColor: "#ddd",
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 6,
-    padding: 8,
-    marginBottom: 8,
-  },
-  filterBtn: {
-    backgroundColor: "#6D28D9",
-    padding: 10,
-    borderRadius: 6,
-  },
-  filterBtnText: { color: "#fff", textAlign: "center", fontWeight: "bold" },
   card: {
     backgroundColor: "#fff",
     padding: 14,

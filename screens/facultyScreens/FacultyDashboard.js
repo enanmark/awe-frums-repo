@@ -1,10 +1,10 @@
 import React, { useEffect, useState, useContext } from 'react';
 import { StyleSheet, Text, View, ScrollView, ActivityIndicator, StatusBar } from 'react-native';
-import { API } from '../../others/config/Api';
 import { AuthContext } from '../../others/context/AuthContext';
 import { jwtDecode } from "jwt-decode";
 
 export default function FacultyDashboard({ navigation }) {
+  const API = "http://srv1046739.hstgr.cloud:3000";
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const { accessToken } = useContext(AuthContext);

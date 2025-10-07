@@ -5,9 +5,9 @@ import { StyleSheet, View, Image, Text, TextInput, TouchableOpacity, ActivityInd
 import { Formik } from 'formik';
 import {Ionicons} from '@expo/vector-icons';
 import { AuthContext } from "../others/context/AuthContext";
-import { API } from '../others/config/Api';
 
 export default function Login({ navigation }) {
+  const API = "http://srv1046739.hstgr.cloud:3000";
   const [hidePassword, setHidePassword] = useState(true);
   const [loading, setLoading] = useState(false);
   const { signIn } = useContext(AuthContext); 

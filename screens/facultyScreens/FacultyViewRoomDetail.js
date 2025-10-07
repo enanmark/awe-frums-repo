@@ -3,7 +3,6 @@ import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, Mod
 import { addDays, format, startOfWeek, endOfWeek, isBefore, isAfter, isSameDay } from "date-fns";
 import { useRoute } from "@react-navigation/native";
 import DateTimePicker from "@react-native-community/datetimepicker";
-import { API } from '../../others/config/Api';
 import CalendarTimetable from "../../others/components/CalendarTimetable";
 import { getSubjectColor } from "../../others/components/colorMap";
 import { AuthContext } from '../../others/context/AuthContext';
@@ -12,6 +11,7 @@ import { jwtDecode } from "jwt-decode";
 const hhmm = (t) => (t ? t.slice(0, 5) : "00:00");
 
 export default function FacultyViewRoomDetail() {
+  const API = "http://srv1046739.hstgr.cloud:3000";
   const route = useRoute();
   const { roomId, roomName } = route.params || {};
 

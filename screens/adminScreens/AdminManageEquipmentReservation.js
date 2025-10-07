@@ -9,12 +9,12 @@ import {
   Alert,
 } from "react-native";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
-import { API } from '../../others/config/Api';
 import { format } from "date-fns";
 import { AuthContext } from '../../others/context/AuthContext';
 import { jwtDecode } from "jwt-decode";
 
 export default function AdminManageEquipmentReservation() {
+  const API = "http://srv1046739.hstgr.cloud:3000";
   const navigation = useNavigation();
   const [loading, setLoading] = useState(true);
   const [reservations, setReservations] = useState([]);

@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, Modal, ScrollView, TextInput, FlatList } from "react-native";
 import { useRoute } from "@react-navigation/native";
-import { API } from '../../others/config/Api';
 import Checkbox from "expo-checkbox";
 
 export default function AdminManageRoomSchedule({ navigation }) {
+  const API = "http://srv1046739.hstgr.cloud:3000";
   const route = useRoute();
   const { roomId, roomName, activeSemester } = route.params || {};
 

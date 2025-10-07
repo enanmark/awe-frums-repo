@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View, TextInput, TouchableOpacity, Alert, ActivityIndicator, FlatList, StyleSheet, Text, Modal } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { API } from '../../others/config/Api';
 import Checkbox from 'expo-checkbox';
 import {Octicons} from '@expo/vector-icons';
 import { Formik } from "formik";
@@ -16,6 +15,7 @@ const UserSchema = Yup.object().shape({
 });
 
 export default function AdminManageUser({ navigation }) {
+  const API = "http://srv1046739.hstgr.cloud:3000";
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [fullData, setFullData] = useState([]);

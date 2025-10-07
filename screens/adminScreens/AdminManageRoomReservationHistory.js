@@ -10,10 +10,10 @@ import {
 } from "react-native";
 import Checkbox from "expo-checkbox";
 import { useFocusEffect } from "@react-navigation/native";
-import { API } from '../../others/config/Api';
 import { format } from "date-fns";
 
 export default function AdminManageRoomReservationHistory() {
+  const API = "http://srv1046739.hstgr.cloud:3000";
   const [loading, setLoading] = useState(true);
   const [reservations, setReservations] = useState([]);
   const [selected, setSelected] = useState([]); // 🔹 for bulk delete

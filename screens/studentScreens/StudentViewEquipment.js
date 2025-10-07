@@ -12,11 +12,11 @@ import {
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import DateTimePicker from "@react-native-community/datetimepicker";
-import { API } from '../../others/config/Api';
 import { AuthContext } from '../../others/context/AuthContext';
 import { jwtDecode } from "jwt-decode";
 
 export default function StudentViewEquipment() {
+  const API = "http://srv1046739.hstgr.cloud:3000";
   const { accessToken } = useContext(AuthContext);
   const [loading, setLoading] = useState(true);
   const [equipment, setEquipment] = useState([]);

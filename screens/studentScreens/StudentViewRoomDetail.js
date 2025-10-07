@@ -2,13 +2,13 @@ import React, { useState, useEffect } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, Modal } from "react-native";
 import { addDays, format, startOfWeek, endOfWeek, isBefore, isAfter, isSameDay } from "date-fns";
 import { useRoute } from "@react-navigation/native";
-import { API } from '../../others/config/Api';
 import CalendarTimetable from "../../others/components/CalendarTimetable";
 import { getSubjectColor } from "../../others/components/colorMap";
 
 const hhmm = (t) => (t ? t.slice(0, 5) : "00:00");
 
 export default function StudentViewRoomDetail() {
+  const API = "http://srv1046739.hstgr.cloud:3000";
   const route = useRoute();
   const { roomId, roomName, activeSemester } = route.params || {};
 

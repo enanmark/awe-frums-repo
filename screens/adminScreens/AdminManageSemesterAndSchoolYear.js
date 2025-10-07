@@ -14,9 +14,9 @@ import {
 } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Checkbox from "expo-checkbox";
-import { API } from '../../others/config/Api';
 
 export default function AdminManageSemesterAndSchoolYear() {
+  const API = "http://srv1046739.hstgr.cloud:3000";
   const [semesters, setSemesters] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedIds, setSelectedIds] = useState([]);

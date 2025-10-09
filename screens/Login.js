@@ -5,9 +5,9 @@ import { StyleSheet, View, Image, Text, TextInput, TouchableOpacity, ActivityInd
 import { Formik } from 'formik';
 import {Ionicons} from '@expo/vector-icons';
 import { AuthContext } from "../others/context/AuthContext";
+import { API } from './../others/config/Api';
 
 export default function Login({ navigation }) {
-  const API = "http://srv1046739.hstgr.cloud:3000";
   const [hidePassword, setHidePassword] = useState(true);
   const [loading, setLoading] = useState(false);
   const { signIn } = useContext(AuthContext); 
@@ -39,7 +39,7 @@ export default function Login({ navigation }) {
     <SafeAreaView style={styles.container}>
       <View style={{alignItems:'center',marginVertical:'auto'}}>
         <Image style={{width:100,height:100}} resizeMode="cover" source={require('../assets/img/citLogo.png')}/>
-        <Text style={styles.screenTitle}>CIT AWE-Based Resource Booking</Text>
+        {/* <Text style={styles.screenTitle}>CIT AWE-Based Resource Booking</Text> */}
         <Text style={styles.screenSubTitle}>Login Account</Text>
         <Formik
               initialValues={{ email: "", password: "" }}

@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View, ScrollView, ActivityIndicator, StatusBar } from 'react-native';
-
+import { API } from '../../others/config/Api';
 export default function AdminDashboard({ navigation }) {
-  const API = "http://srv1046739.hstgr.cloud:3000";
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
 

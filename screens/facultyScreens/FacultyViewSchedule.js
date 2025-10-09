@@ -11,9 +11,8 @@ import {
 } from "react-native";
 import { AuthContext } from '../../others/context/AuthContext';
 import { jwtDecode } from "jwt-decode";
-
+import { API } from '../../others/config/Api';
 export default function FacultyViewSchedule({ navigation }) {
-  const API = "http://srv1046739.hstgr.cloud:3000";
   const [rooms, setRooms] = useState([]);
   const [activeSemester, setActiveSemester] = useState(null);
   const [loading, setLoading] = useState(true);

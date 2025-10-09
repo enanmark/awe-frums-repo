@@ -12,9 +12,8 @@ import {
   Alert,
 } from "react-native";
 import Checkbox from "expo-checkbox";
-
+import { API } from '../../others/config/Api';
 export default function AdminManageRoomScheduleYearSection() {
-  const API = "http://srv1046739.hstgr.cloud:3000";
   const [yearSections, setYearSections] = useState([]);
   const [loading, setLoading] = useState(true);
 

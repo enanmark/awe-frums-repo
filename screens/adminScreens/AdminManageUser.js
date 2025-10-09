@@ -6,7 +6,7 @@ import {Octicons} from '@expo/vector-icons';
 import { Formik } from "formik";
 import * as Yup from "yup";
 import { Picker } from "@react-native-picker/picker";
-
+import { API } from '../../others/config/Api';
 const UserSchema = Yup.object().shape({
   name: Yup.string().required("Name is required"),
   email: Yup.string().email("Invalid email").required("Email is required"),
@@ -15,7 +15,6 @@ const UserSchema = Yup.object().shape({
 });
 
 export default function AdminManageUser({ navigation }) {
-  const API = "http://srv1046739.hstgr.cloud:3000";
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [fullData, setFullData] = useState([]);

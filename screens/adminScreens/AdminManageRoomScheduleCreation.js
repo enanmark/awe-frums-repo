@@ -7,7 +7,7 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 import { Formik } from "formik";
 import * as Yup from "yup";
 import { Picker } from "@react-native-picker/picker";
-
+import { API } from '../../others/config/Api';
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const ScheduleSchema = Yup.object().shape({
@@ -25,7 +25,6 @@ const ScheduleSchema = Yup.object().shape({
 });
 
 export default function AdminManageRoomScheduleCreation({ navigation }) {
-  const API = "http://srv1046739.hstgr.cloud:3000";
   const route = useRoute();
   const { roomId, roomName, activeSemester } = route.params || {};
 

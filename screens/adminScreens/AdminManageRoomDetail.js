@@ -6,11 +6,10 @@ import CalendarTimetable from "../../others/components/CalendarTimetable";
 import { getSubjectColor } from "../../others/components/colorMap";
 import { AuthContext } from '../../others/context/AuthContext';
 import { jwtDecode } from "jwt-decode";
-
+import { API } from '../../others/config/Api';
 const hhmm = (t) => (t ? t.slice(0, 5) : "00:00");
 
 export default function AdminManageRoomDetail({ navigation }) {
-  const API = "http://srv1046739.hstgr.cloud:3000";
   const route = useRoute();
   const { roomId, roomName, activeSemester } = route.params || {};
   const { accessToken } = useContext(AuthContext);
@@ -23,7 +22,7 @@ export default function AdminManageRoomDetail({ navigation }) {
               console.error("JWT decode error:", err);
             }
       }
-
+ 
   // today + current week
   const today = new Date();
   const [weekStart, setWeekStart] = useState(

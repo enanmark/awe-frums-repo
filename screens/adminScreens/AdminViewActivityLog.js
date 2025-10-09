@@ -10,9 +10,8 @@ import {
   TouchableOpacity,
 } from "react-native";
 import { format } from "date-fns";
-
+import { API } from '../../others/config/Api';
 export default function AdminViewActivityLog() {
-  const API = "http://srv1046739.hstgr.cloud:3000";
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
 

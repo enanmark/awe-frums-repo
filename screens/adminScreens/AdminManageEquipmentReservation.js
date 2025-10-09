@@ -12,9 +12,8 @@ import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { format } from "date-fns";
 import { AuthContext } from '../../others/context/AuthContext';
 import { jwtDecode } from "jwt-decode";
-
+import { API } from '../../others/config/Api';
 export default function AdminManageEquipmentReservation() {
-  const API = "http://srv1046739.hstgr.cloud:3000";
   const navigation = useNavigation();
   const [loading, setLoading] = useState(true);
   const [reservations, setReservations] = useState([]);
@@ -53,7 +52,7 @@ export default function AdminManageEquipmentReservation() {
       fetchReservations();
     }, [])
   );
-
+ 
 const handleAction = async (id, action, userName) => {
   try {
     const res = await fetch(`${API}/equipment-reservations/${id}/${action}`, {

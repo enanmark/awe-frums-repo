@@ -7,11 +7,10 @@ import CalendarTimetable from "../../others/components/CalendarTimetable";
 import { getSubjectColor } from "../../others/components/colorMap";
 import { AuthContext } from '../../others/context/AuthContext';
 import { jwtDecode } from "jwt-decode";
-
+import { API } from '../../others/config/Api';
 const hhmm = (t) => (t ? t.slice(0, 5) : "00:00");
 
 export default function FacultyViewRoomDetail() {
-  const API = "http://srv1046739.hstgr.cloud:3000";
   const route = useRoute();
   const { roomId, roomName } = route.params || {};
 
@@ -144,6 +143,7 @@ const fetchActiveSemester = async () => {
         const res = await fetch(`${API}/instructor-schedule/${userId}`);
         if (res.ok) {
           const data = await res.json();
+          console.log(data);
           setFaculty(data);
         } 
       } catch (err) {
@@ -331,13 +331,13 @@ const fetchActiveSemester = async () => {
                   </Text>
                   <Text>Time: {selectedEvent.start} - {selectedEvent.end}</Text>
 
-                  {selectedEvent.subtitle !== faculty[0]?.instructor_name && (
+                  {selectedEvent.subtitle !== faculty.instructor_name && (
                     <TouchableOpacity style={{ backgroundColor: "gray",padding:12,borderRadius:8,marginTop:20 }} onPress={() => setSelectedEvent(null)}>
                         <Text style={styles.modalBtnText}>Back</Text>
                       </TouchableOpacity>
                   )}
                   {selectedEvent.type === "schedule" && 
-                  selectedEvent.subtitle === faculty[0]?.instructor_name && (
+                  selectedEvent.subtitle === faculty.instructor_name && (
                     <View style={{ flexDirection: "row", marginTop: 20 }}>
                       <TouchableOpacity style={[styles.modalBtn, { backgroundColor: "green" }]} onPress={handleMakeAvailable}>
                         <Text style={styles.modalBtnText}>Make Available</Text>
@@ -349,7 +349,7 @@ const fetchActiveSemester = async () => {
                   )}
 
                   {selectedEvent.type === "reservation" &&
-                  selectedEvent.subtitle === faculty[0]?.instructor_name && (
+                  selectedEvent.subtitle === faculty.instructor_name && (
                     <View style={{ flexDirection: "row", marginTop: 20 }}>
                       <TouchableOpacity style={[styles.modalBtn, { backgroundColor: "green" }]} onPress={handleRemove}>
                         <Text style={styles.modalBtnText}>Remove</Text>

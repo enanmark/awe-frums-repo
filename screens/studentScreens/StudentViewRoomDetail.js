@@ -4,11 +4,10 @@ import { addDays, format, startOfWeek, endOfWeek, isBefore, isAfter, isSameDay }
 import { useRoute } from "@react-navigation/native";
 import CalendarTimetable from "../../others/components/CalendarTimetable";
 import { getSubjectColor } from "../../others/components/colorMap";
-
+import { API } from '../../others/config/Api';
 const hhmm = (t) => (t ? t.slice(0, 5) : "00:00");
 
 export default function StudentViewRoomDetail() {
-  const API = "http://srv1046739.hstgr.cloud:3000";
   const route = useRoute();
   const { roomId, roomName, activeSemester } = route.params || {};
 

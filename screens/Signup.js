@@ -5,6 +5,7 @@ import { Formik } from 'formik';
 import { Ionicons } from '@expo/vector-icons';
 import * as Yup from 'yup';
 import { Picker } from '@react-native-picker/picker';
+import { API } from './../others/config/Api';
 
 const SignUpSchema = Yup.object().shape({
   name: Yup.string()
@@ -28,7 +29,6 @@ const SignUpSchema = Yup.object().shape({
 });
 
 export default function Signup({ navigation }) {
-  const API = "http://srv1046739.hstgr.cloud:3000";
   const [hidePassword, setHidePassword] = useState(true);
   const [loading, setLoading] = useState(false);
 

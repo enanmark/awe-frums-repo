@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator, FlatList, TextInput, TouchableOpacity, Alert, Modal } from 'react-native';
 import { Picker } from "@react-native-picker/picker";
-
+import { API } from '../../others/config/Api';
 export default function AdminManageUserDetail({ route, navigation }) {
-  const API = "http://srv1046739.hstgr.cloud:3000";
   const { userId } = route.params;
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);

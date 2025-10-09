@@ -13,9 +13,8 @@ import {
 import { useFocusEffect } from "@react-navigation/native";
 import { Picker } from "@react-native-picker/picker";
 import Checkbox from "expo-checkbox";
-
+import { API } from '../../others/config/Api';
 export default function AdminManageEquipment({ navigation }) {
-  const API = "http://srv1046739.hstgr.cloud:3000";
   const [loading, setLoading] = useState(true);
   const [equipment, setEquipment] = useState([]);
   const [categories, setCategories] = useState([]);

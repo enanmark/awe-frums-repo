@@ -11,9 +11,8 @@ import {
   ActivityIndicator,
 } from "react-native";
 import Checkbox from "expo-checkbox";
-
+import { API } from '../../others/config/Api';
 export default function AdminManageEquipmentCategory({ navigation }) {
-  const API = "http://srv1046739.hstgr.cloud:3000";
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [modalVisible, setModalVisible] = useState(false);

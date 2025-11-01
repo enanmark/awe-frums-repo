@@ -24,7 +24,7 @@ export default function Login({ navigation }) {
       if (!res.ok) {
         Alert.alert('Login failed', data.message || 'Invalid credentials');
       } else {
-        await signIn(data);
+        await signIn({ accessToken: data.accessToken });
         resetForm();
       }
     } catch (err) {

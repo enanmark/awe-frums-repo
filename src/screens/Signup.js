@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { StyleSheet, View, Image, Text, TextInput, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
+import { StyleSheet, View, StatusBar, Text, TextInput, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
 import { Formik } from 'formik';
 import { Ionicons } from '@expo/vector-icons';
 import * as Yup from 'yup';
 import { Picker } from '@react-native-picker/picker';
-import { API } from './../others/config/Api';
+import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import { API } from '../config/Api';
 
 const SignUpSchema = Yup.object().shape({
   name: Yup.string()
@@ -24,7 +25,7 @@ const SignUpSchema = Yup.object().shape({
     .matches(/[@$!%*?&]/, 'Must contain at least one special character')
     .required('Password is required'),
   role: Yup.string()
-    .oneOf(['Faculty', 'Student'], 'Invalid role')
+    .oneOf(['instructor', 'student'], 'Invalid role')
     .required('Role is required'),
 });
 
@@ -55,102 +56,91 @@ export default function Signup({ navigation }) {
     setLoading(false);
   };
 
-  return (
+  return(
     <SafeAreaView style={styles.container}>
-      <View style={{alignItems:'center',marginVertical:'auto'}}>
-        <Image style={{width:100,height:100}} resizeMode="cover" source={require('../assets/img/citLogo.png')}/>
-        {/* <Text style={styles.screenTitle}>CIT AWE-Based Resource Booking</Text> */}
-        <Text style={styles.screenSubTitle}>Sign Up Account</Text>
+      <StatusBar barStyle="light-content" backgroundColor="#602897"/>
+      <View style={styles.innerContainer}>
+        <Text style={styles.signupText}>Register Account</Text>
+        <Formik initialValues={{ name: '', email: '', password: '', role: '' }} 
+          validationSchema={SignUpSchema} onSubmit={handleSignUp}>
+            {({handleChange, handleBlur, handleSubmit, values, errors, touched, setFieldValue}) => 
+              <View style={styles.formContainer}>
+                {/* Full Name */}
+                <MyTextInput
+                  label="Full Name"
+                  placeholder='Shernan Mark Iglesia'
+                  onChangeText={handleChange('name')}
+                  onBlur={handleBlur('name')}
+                  value={values.name}
+                />
+                {touched.name && errors.name && <Text style={styles.ErrorColor}>{errors.name}</Text>}
+  
+                {/* Email */}
+                <MyTextInput
+                  label="Email"
+                  placeholder='shernan@cbsua.edu.ph'
+                  onChangeText={handleChange('email')}
+                  onBlur={handleBlur('email')}
+                  value={values.email}
+                  keyboardType='email-address'
+                />
+                {touched.email && errors.email && <Text style={styles.ErrorColor}>{errors.email}</Text>}
+  
+                {/* Role Dropdown */}
+                <Text style={styles.roleText}>Role</Text>
+                <View style={styles.rolePickerContainer}>
+                  <Picker
+                    selectedValue={values.role}
+                    onValueChange={(itemValue) => setFieldValue('role', itemValue)}
+                  >
+                    <Picker.Item label="Select role" value="" style={{fontSize:16}} />
+                    <Picker.Item label="Instructor" value="instructor" style={{fontSize:16}} />
+                    <Picker.Item label="Student" value="student" style={{fontSize:16}} />
+                  </Picker>
+                </View>
+                {touched.role && errors.role && <Text style={styles.ErrorColor}>{errors.role}</Text>}
+  
+                {/* Password */}
+                <MyTextInput
+                  label="Password"
+                  placeholder='* * * * * * * *'
+                  onChangeText={handleChange('password')}
+                  onBlur={handleBlur('password')}
+                  value={values.password}
+                  secureTextEntry={hidePassword}
+                  isPassword={true}
+                  hidePassword={hidePassword}
+                  setHidePassword={setHidePassword}
+                />
+                {touched.password && errors.password && <Text style={styles.ErrorColor}>{errors.password}</Text>}
 
-        <Formik
-          initialValues={{ name: '', email: '', password: '', role: '' }}
-          validationSchema={SignUpSchema}
-          onSubmit={handleSignUp}
-        >
-          {({handleChange, handleBlur, handleSubmit, values, errors, touched, setFieldValue}) =>
-            <View style={{width:'100%'}}>
-
-              {/* Full Name */}
-              <MyTextInput
-                label="Full Name"
-                placeholder='Shernan Mark Iglesia'
-                onChangeText={handleChange('name')}
-                onBlur={handleBlur('name')}
-                value={values.name}
-              />
-              {touched.name && errors.name && <Text style={styles.ErrorColor}>{errors.name}</Text>}
-
-              {/* Email */}
-              <MyTextInput
-                label="Email"
-                placeholder='shernan@cbsua.edu.ph'
-                onChangeText={handleChange('email')}
-                onBlur={handleBlur('email')}
-                value={values.email}
-                keyboardType='email-address'
-              />
-              {touched.email && errors.email && <Text style={styles.ErrorColor}>{errors.email}</Text>}
-
-              {/* Role Dropdown */}
-              <Text style={{fontSize:13,textAlign:'left'}}>Role</Text>
-              <View style={styles.pickerContainer}>
-                <Picker
-                  selectedValue={values.role}
-                  onValueChange={(itemValue) => setFieldValue('role', itemValue)}
-                >
-                  <Picker.Item label="Select role" value="" style={{fontSize:16}} />
-                  <Picker.Item label="Faculty" value="Faculty" style={{fontSize:16}} />
-                  <Picker.Item label="Student" value="Student" style={{fontSize:16}} />
-                </Picker>
-              </View>
-              {touched.role && errors.role && <Text style={styles.ErrorColor}>{errors.role}</Text>}
-
-              {/* Password */}
-              <MyTextInput
-                label="Password"
-                placeholder='* * * * * * * *'
-                onChangeText={handleChange('password')}
-                onBlur={handleBlur('password')}
-                value={values.password}
-                secureTextEntry={hidePassword}
-                isPassword={true}
-                hidePassword={hidePassword}
-                setHidePassword={setHidePassword}
-              />
-              {touched.password && errors.password && <Text style={styles.ErrorColor}>{errors.password}</Text>}
-
-              {/* Submit */}
-              <TouchableOpacity style={styles.myButton} onPress={handleSubmit} disabled={loading}>
-                {loading ? (
-                  <ActivityIndicator color="#fff" />
-                ) : (
-                  <Text style={{color:'white',fontSize:16}}>Sign Up</Text>
-                )}
-              </TouchableOpacity>
-
-              {/* Divider */}
-              <View style={styles.line} />
-
-              {/* Login redirect */}
-              <View style={{flexDirection:'row',justifyContent:'center',alignItems:'center',fontSize:15}}>
-                <Text>Already have an account? </Text>
-                <TouchableOpacity onPress={() => navigation.navigate("Login")}>
-                  <Text style={{color:'#6D28D9',textDecorationLine:'underline'}}>Sign in</Text>
+                <TouchableOpacity style={styles.signupButton} onPress={handleSubmit} disabled={loading}>
+                  {loading ? (
+                    <ActivityIndicator color="#fff" />
+                  ) : (
+                    <Text style={styles.signupButtonText}>Sign Up</Text>
+                  )}
                 </TouchableOpacity>
+                <View style={styles.line} />
+                <View style={styles.lowerContainer}>
+                  <Text style={styles.lowerContainerText}>Don't have an account?</Text>
+                  <TouchableOpacity>
+                    <Text style={styles.signinText} onPress={() => navigation.navigate("Login")}>Sign in</Text>
+                  </TouchableOpacity>
+                </View>
               </View>
-            </View>
-          }
+            }
         </Formik>
+
       </View>
     </SafeAreaView>
   );
-}
+};
 
-// Custom TextInput
 const MyTextInput = ({label, isPassword, hidePassword, setHidePassword, ...props}) => {
   return(
     <View>
-      <Text style={{fontSize:13,textAlign:'left'}}>{label}</Text>
+      <Text style={styles.screenTextInputLabel}>{label}</Text>
       <TextInput style={styles.screenTextInput} {...props} />
       {isPassword && (
         <TouchableOpacity style={styles.eyeIcon} onPress={() => setHidePassword(!hidePassword)}>
@@ -162,37 +152,44 @@ const MyTextInput = ({label, isPassword, hidePassword, setHidePassword, ...props
 };
 
 const styles = StyleSheet.create({
-  container: {
+  container:{
     flex: 1,
-    backgroundColor: 'white',
-    paddingHorizontal: 25,
+    paddingHorizontal: wp('5.5%')//20
   },
-  screenTitle: {
-    fontSize: 30,
-    textAlign: 'center',
+  innerContainer:{
+    alignItems: 'center',
+    marginVertical:'auto',
+  },
+  signupText:{
+    fontSize: hp('3.5'),
+    color: '#602897',
     fontWeight: 'bold',
-    color: '#6D28D9',
-    padding: 10
+    marginBottom: hp('2')
   },
-  screenSubTitle: {
-    fontSize: 18,
-    marginBottom: 10,
-    letterSpacing: 1,
-    fontWeight: 'bold',
+  formContainer:{
+    width: '100%'
   },
-  screenTextInput: {
+  screenTextInputLabel:{
+    fontSize: hp('2.2%'),//16px
+    textAlign:'left'
+  },
+  screenTextInput:{
     backgroundColor: 'white',
-    padding: 15,
     borderRadius: 8,
-    fontSize: 16,
-    height: 60,
+    fontSize: hp('2.2%'),
+    height: hp('7.8%'),//56
     marginVertical: 3,
     marginBottom: 10,
     color: 'black',
     borderWidth: 1,
     borderColor: 'grey',
+    padding: wp('4.5%')
   },
-  pickerContainer: {
+  roleText:{
+    fontSize: hp('2.2%'),
+    textAlign:'left'
+  },
+  rolePickerContainer: {
     borderWidth: 1,
     borderColor: 'grey',
     borderRadius: 8,
@@ -200,26 +197,38 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     paddingLeft: 5
   },
-  eyeIcon: {
+  eyeIcon:{
     right: 15,
     top: 38,
     position: 'absolute',
     zIndex:1,
   },
-  myButton: {
-    padding: 15,
-    backgroundColor: '#6D28D9',
+  signupButton:{
+    backgroundColor: '#602897',
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 5,
     marginVertical: 5,
-    height: 60,
+    height: hp('7.8%'),//56
   },
-  line: {
+  signupButtonText:{
+    color: '#FFF',
+    fontSize: hp('2.2%')
+  },
+  line:{
     height: 1,
     width: "100%",
     backgroundColor: 'grey',
     marginVertical: 10,
+  },
+  lowerContainer:{
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  signinText:{
+    textDecorationLine: 'underline',
+    color: '#602897'
   },
   ErrorColor: {
     color: 'red', 
